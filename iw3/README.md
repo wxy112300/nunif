@@ -526,6 +526,8 @@ See https://github.com/nagadomi/nunif/pull/484 and [Inpainting Model Training](.
 | `Any_V3_Mono_01`  | Depth-Anything-3 Monocular Depth large. For anaglyph or 3D TV (Min-Max Scaler).
 | `DepthPro`  | Depth Pro model. 1536x1536 resolution. For image use.
 | `DepthPro_S`  | Depth Pro model. 1024x1024 modified resolution. For image use.
+| `DepthPro2_S` | Apple Depth Pro 2 Small. Independent depth estimation for images and video frames.
+| `DepthPro2_Stream_S` | Apple Depth Pro 2 Small. Uses previous frames for temporally consistent video depth.
 | `Distill_Any_S`  | Distill Any Depth model small.
 | `Distill_Any_B`  | Distill Any Depth model base.
 | `Distill_Any_L`  | Distill Any Depth model large.
@@ -549,6 +551,30 @@ Personally, I recommend `ZoeD_Any_N`, `Any_B` or `VDA_Metric_L`.
 For art/anime, DepthAnything is better than ZoeDepth.
 
 Regarding Depth Pro, distance is currently clipped at 40m. It is planned to become adjustable as an option.
+
+### Apple Depth Pro 2
+
+On Windows, if you launch iw3 with the repository's `iw3-gui.bat` and use `.venv`, install the optional runtime from the repository root with the same interpreter.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-depth-pro-2.txt
+```
+
+For other source installs, activate the environment you use for iw3 and run this command from the repository root.
+
+```sh
+python -m pip install -r requirements-depth-pro-2.txt
+```
+
+With the standalone Windows package, run `.\nunif-cmd.bat python -m pip install -r requirements-depth-pro-2.txt` from the package root.
+
+Both options share the Small checkpoint, which downloads on first use. Use `DepthPro2_S` for photos or keyframes and `DepthPro2_Stream_S` for full videos. The streaming model attends up to 16 frames, including the current frame. `--low-vram` reduces the window to four frames. Depth inference defaults to a 504-pixel short side. Set `--resolution` to change it.
+
+```sh
+python -m iw3.cli -i input.mp4 -o output.mp4 --depth-model DepthPro2_Stream_S
+```
+
+The backend uses inverse depth for stereo synthesis. Apple's [model license](https://huggingface.co/apple/DepthPro2#license) limits the weights to non-commercial research use.
 
 ### About `Any_V2_B` ,`Any_V2_L`, `Any_V2_N_L`, `Any_V2_K_L`
 
