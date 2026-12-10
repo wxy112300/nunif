@@ -13,8 +13,16 @@ from ..base_depth_model import HUB_MODEL_DIR, BaseDepthModel
 from ..dilation import dilate_edge, edge_dilation_is_enabled
 from .depth_anything_model import batch_preprocess
 
-MODEL_TYPES = ("DepthPro2_S", "DepthPro2_Stream_S")
-CHECKPOINT = "depthpro2-s-bgcc6f8bg3.pt"
+MODEL_PRESETS = {
+    "DepthPro2_S": "depthpro2-s",
+    "DepthPro2_Stream_S": "depthpro2-s",
+    "DepthPro2_B": "depthpro2-b",
+    "DepthPro2_Stream_B": "depthpro2-b",
+}
+CHECKPOINTS = {
+    "depthpro2-s": "depthpro2-s-bgcc6f8bg3.pt",
+    "depthpro2-b": "depthpro2-b-xb7m9egktw.pt",
+}
 INSTALL_COMMAND = "python -m pip install -r requirements-depth-pro-2.txt"
 
 
@@ -34,19 +42,20 @@ class DepthPro2Model(BaseDepthModel):
 
     @classmethod
     def supported(cls, model_type: str) -> bool:
-        return model_type in MODEL_TYPES
+        return model_type in MODEL_PRESETS
 
     @classmethod
     def get_model_types(cls) -> list[str]:
-        return list(MODEL_TYPES)
+        return list(MODEL_PRESETS)
 
     @classmethod
     def get_model_path(cls, model_type: str) -> str:
-        return path.join(HUB_MODEL_DIR, "checkpoints", CHECKPOINT)
+        return path.join(HUB_MODEL_DIR, "checkpoints", CHECKPOINTS[MODEL_PRESETS[model_type]])
 
     @classmethod
     def get_model_url(cls, model_type: str) -> str:
-        return f"https://ml-site.cdn-apple.com/models/depth-pro-2/{CHECKPOINT}"
+        checkpoint = CHECKPOINTS[MODEL_PRESETS[model_type]]
+        return f"https://ml-site.cdn-apple.com/models/depth-pro-2/{checkpoint}"
 
     @classmethod
     def has_checkpoint_file(cls, model_type: str) -> bool:
@@ -82,13 +91,13 @@ class DepthPro2Model(BaseDepthModel):
         return not self.is_streaming()
 
     def is_streaming(self) -> bool:
-        return self.model_type == "DepthPro2_Stream_S"
+        return self.model_type.startswith("DepthPro2_Stream_")
 
     def load_model(self, model_type: str, resolution: int | None, device: torch.device) -> nn.Module:
         depth_pro_2 = import_module("depth_pro_2")
         # Stereo synthesis consumes inverse depth, so no focal length estimator is needed.
         config = replace(
-            depth_pro_2.PRESETS["depthpro2-s"],
+            depth_pro_2.PRESETS[MODEL_PRESETS[model_type]],
             checkpoint_uri=self.get_model_path(model_type),
             fov_checkpoint_uri=None,
         )
