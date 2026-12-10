@@ -18,10 +18,16 @@ MODEL_PRESETS = {
     "DepthPro2_Stream_S": "depthpro2-s",
     "DepthPro2_B": "depthpro2-b",
     "DepthPro2_Stream_B": "depthpro2-b",
+    "DepthPro2_L": "depthpro2-l",
+    "DepthPro2_Stream_L": "depthpro2-l",
+    "DepthPro2_H": "depthpro2-h",
+    "DepthPro2_Stream_H": "depthpro2-h",
 }
 CHECKPOINTS = {
     "depthpro2-s": "depthpro2-s-bgcc6f8bg3.pt",
     "depthpro2-b": "depthpro2-b-xb7m9egktw.pt",
+    "depthpro2-l": "depthpro2-l-tegstu7fim.pt",
+    "depthpro2-h": "depthpro2-h-eivtm5w7m5.pt",
 }
 INSTALL_COMMAND = "python -m pip install -r requirements-depth-pro-2.txt"
 

@@ -530,6 +530,10 @@ See https://github.com/nagadomi/nunif/pull/484 and [Inpainting Model Training](.
 | `DepthPro2_Stream_S` | Apple Depth Pro 2 Small. Uses previous frames for temporally consistent video depth.
 | `DepthPro2_B` | Apple Depth Pro 2 Base. Independent depth estimation for images and video frames.
 | `DepthPro2_Stream_B` | Apple Depth Pro 2 Base. Uses previous frames for temporally consistent video depth.
+| `DepthPro2_L` | Apple Depth Pro 2 Large. Independent depth estimation for images and video frames.
+| `DepthPro2_Stream_L` | Apple Depth Pro 2 Large. Uses previous frames for temporally consistent video depth.
+| `DepthPro2_H` | Apple Depth Pro 2 Huge+. Independent depth estimation for images and video frames.
+| `DepthPro2_Stream_H` | Apple Depth Pro 2 Huge+. Uses previous frames for temporally consistent video depth.
 | `Distill_Any_S`  | Distill Any Depth model small.
 | `Distill_Any_B`  | Distill Any Depth model base.
 | `Distill_Any_L`  | Distill Any Depth model large.
@@ -570,7 +574,7 @@ python -m pip install -r requirements-depth-pro-2.txt
 
 With the standalone Windows package, run `.\nunif-cmd.bat python -m pip install -r requirements-depth-pro-2.txt` from the package root.
 
-Each size shares one checkpoint between its independent and streaming modes. The checkpoint downloads on first use. Use `DepthPro2_S` or `DepthPro2_B` for photos or keyframes and the corresponding `DepthPro2_Stream_*` option for full videos. Base takes more compute than Small. Both streaming models attend up to 16 frames, including the current frame. `--low-vram` reduces the window to four frames. Depth inference defaults to a 504-pixel short side. Set `--resolution` to change it.
+Each size shares one checkpoint between its independent and streaming modes. The checkpoint downloads on first use. Use `DepthPro2_S`, `DepthPro2_B`, `DepthPro2_L`, or `DepthPro2_H` for photos or keyframes and the corresponding `DepthPro2_Stream_*` option for full videos. Larger sizes take more compute and VRAM. All streaming models attend up to 16 frames, including the current frame. `--low-vram` reduces the window to four frames. Depth inference defaults to a 504-pixel short side. Set `--resolution` to change it.
 
 ```sh
 python -m iw3.cli -i input.mp4 -o output.mp4 --depth-model DepthPro2_Stream_B
